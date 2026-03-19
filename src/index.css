@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --background: #070a0f;
+  --foreground: #eff4fb;
+  --card: rgba(15, 19, 28, 0.9);
+  --card-foreground: #eff4fb;
+  --popover: rgba(13, 17, 25, 0.98);
+  --popover-foreground: #eff4fb;
+  --primary: #89b8ff;
+  --primary-foreground: #07101d;
+  --secondary: rgba(27, 34, 48, 0.88);
+  --secondary-foreground: #d6deea;
+  --muted: rgba(26, 31, 41, 0.72);
+  --muted-foreground: #95a1b3;
+  --accent: rgba(42, 56, 80, 0.82);
+  --accent-foreground: #f6f8fc;
+  --destructive: #ff6d79;
+  --destructive-foreground: #fff5f6;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.06);
+  --ring: rgba(137, 184, 255, 0.45);
+  --success: #7bd6aa;
+  --warning: #f8c06b;
+  --radius: 1.15rem;
+  --font-sans: "IBM Plex Sans", "Aptos", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(90, 125, 255, 0.12), transparent 28%),
+      radial-gradient(circle at top right, rgba(77, 201, 170, 0.08), transparent 22%),
+      linear-gradient(180deg, #090d14 0%, #06080d 100%);
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  button,
+  [role="button"] {
+    @apply cursor-pointer;
+  }
+
+  ::selection {
+    background: rgba(137, 184, 255, 0.28);
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .surface-panel {
+    background: linear-gradient(180deg, rgba(18, 23, 33, 0.96), rgba(11, 15, 22, 0.94));
+    box-shadow:
+      0 18px 45px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  .surface-card {
+    background: linear-gradient(180deg, rgba(18, 22, 32, 0.96), rgba(13, 17, 25, 0.92));
+  }
+
+  .data-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
